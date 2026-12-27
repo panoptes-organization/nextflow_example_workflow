@@ -1,0 +1,24 @@
+%%metro title: nextflow_example_workflow
+%%metro line: reads | Per-sample reads | #24B064
+%%metro line: annotation | Gene annotation | #0570B0
+%%metro file: bam_in | BAM | Samples
+%%metro file: gtf_in | GTF | chr14 annotation
+%%metro file: counts_out | TSV | Merged counts
+
+graph LR
+    subgraph counting [Read counting]
+        bam_in[ ]
+        gtf_in[ ]
+        samtools_sort([samtools sort])
+        samtools_index([samtools index])
+        htseq_count([HTSeq count])
+        merge_results([merge results])
+        counts_out[ ]
+
+        bam_in -->|reads| samtools_sort
+        samtools_sort -->|reads| samtools_index
+        samtools_index -->|reads| htseq_count
+        gtf_in -->|annotation| htseq_count
+        htseq_count -->|reads| merge_results
+        merge_results -->|reads| counts_out
+    end

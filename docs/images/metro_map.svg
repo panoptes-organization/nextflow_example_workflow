@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="594" height="351" viewBox="0 0 594 351" style="color-scheme: light dark">
+<defs>
+</defs>
+<metadata id="diagram-manifest" data-schema-version="1.0"><![CDATA[{"groups":[{"color":"#24B064","id":"reads","label":"Per-sample reads"},{"color":"#0579BF","id":"annotation","label":"Gene annotation"}],"height":351,"match":{"flags":"i","target":"fqProcessName","type":"regex"},"nodes":[{"groups":["reads"],"h":10.0,"id":"bam_in","label":"bam_in","patterns":[],"r":5.0,"region":"counting","rx":5.0,"w":10.0,"x":80.0,"y":116.8},{"groups":["annotation"],"h":10.0,"id":"gtf_in","label":"gtf_in","patterns":[],"r":5.0,"region":"counting","rx":5.0,"w":10.0,"x":80.0,"y":179.2},{"groups":["reads"],"h":10.0,"id":"samtools_sort","label":"samtools sort","patterns":[],"r":5.0,"region":"counting","rx":5.0,"w":10.0,"x":140.0,"y":116.8},{"groups":["reads"],"h":10.0,"id":"samtools_index","label":"samtools index","patterns":[],"r":5.0,"region":"counting","rx":5.0,"w":10.0,"x":200.0,"y":116.8},{"groups":["annotation","reads"],"h":14.0,"id":"htseq_count","label":"HTSeq count","patterns":[],"r":5.0,"region":"counting","rx":5.0,"w":10.0,"x":356.0,"y":118.8},{"groups":["reads"],"h":10.0,"id":"merge_results","label":"merge results","patterns":[],"r":5.0,"region":"counting","rx":5.0,"w":10.0,"x":416.0,"y":116.8},{"groups":["reads"],"h":10.0,"id":"counts_out","label":"counts_out","patterns":[],"r":5.0,"region":"counting","rx":5.0,"w":10.0,"x":476.0,"y":116.8}],"regions":[{"id":"counting","label":"Read counting"}],"title":"nextflow_example_workflow","version":"1.0","width":594}]]></metadata>
+<style>.nf-metro-bg { fill: var(--nfm-map-bg, light-dark(#f5f5f5, #2b2b2b)); }
+.nf-metro-title { fill: var(--nfm-map-title-color, light-dark(#111111, #ffffff)); }
+.nf-metro-station-label { fill: var(--nfm-map-label-color, light-dark(#333333, #e0e0e0)); }
+.nf-metro-section-box { fill: var(--nfm-map-section-fill, light-dark(#ededed, #373737)); stroke: var(--nfm-map-section-stroke, light-dark(#e6e6e6, #595959)); }
+.nf-metro-section-label { fill: var(--nfm-map-section-label-color, light-dark(#666666, #c8c8c8)); }
+.nf-metro-group-label { fill: var(--nfm-map-section-label-color, light-dark(#666666, #c8c8c8)); }
+.nf-metro-group-underline { stroke: var(--nfm-map-section-label-color, light-dark(#666666, #c8c8c8)); }
+.nf-metro-legend-bg { fill: var(--nfm-map-legend-bg, light-dark(rgba(255, 255, 255, 0.8), rgba(0, 0, 0, 0.3))); }
+.nf-metro-legend-text { fill: var(--nfm-map-legend-text-color, light-dark(#333333, #e0e0e0)); }
+.nf-metro-marker-stroke { stroke: var(--nfm-map-marker-stroke, light-dark(#333333, #f0f0f0)); }
+.nf-metro-label-halo { fill: var(--nfm-map-bg, light-dark(#f5f5f5, #2b2b2b)); stroke: var(--nfm-map-bg, light-dark(#f5f5f5, #2b2b2b)); }
+.nf-metro-line-paint-annotation-stroke { stroke: light-dark(#0570B0, #0579BF); }
+.nf-metro-line-paint-annotation-fill { fill: light-dark(#0570B0, #0579BF); }</style>
+<rect x="0" y="0" width="594" height="351" fill="#2b2b2b" class="nf-metro-bg" />
+<text x="21.5" y="30.0" font-size="24.0" fill="#ffffff" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" class="nf-metro-title">nextflow_example_workflow</text>
+<rect x="22.0" y="66.8" width="512.0" height="158.4" rx="8" ry="8" fill="#373737" stroke="#595959" stroke-width="1.0" class="nf-metro-section-box" data-section-id="counting" data-section-lines="annotation,reads" />
+<circle cx="33.0" cy="51.8" r="11" fill="#333333" class="nf-metro-section-num-circle" data-section-id="counting" />
+<text x="33.0" y="51.8" font-size="12" fill="#ffffff" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dy="0.3em" data-section-id="counting">1</text>
+<text x="49.0" y="51.8" font-size="16.0" fill="#c8c8c8" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" dy="0.3em" class="nf-metro-section-label" data-section-id="counting">Read counting</text>
+<path d="M80.0,179.2 L266.5,179.2 C272.6397475506595,179.2,278.26388438112724,175.7663050714056,281.0693498139703,170.30499902880445 L301.9306501860297,129.69500097119553 C304.73611561887276,124.23369492859439,310.3602524493405,120.8,316.5,120.8 L356.0,120.8" stroke="#0579BF" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" class="metro-line-annotation nf-metro-line-paint-annotation-stroke" data-line-id="annotation" data-route-id="gtf_in->htseq_count:annotation" />
+<path d="M80.0,116.8 L140.0,116.8" stroke="#24B064" stroke-width="3.0" stroke-linecap="round" class="metro-line-reads" data-line-id="reads" data-route-id="bam_in->samtools_sort:reads" />
+<path d="M140.0,116.8 L200.0,116.8" stroke="#24B064" stroke-width="3.0" stroke-linecap="round" class="metro-line-reads" data-line-id="reads" data-route-id="samtools_sort->samtools_index:reads" />
+<path d="M200.0,116.8 L356.0,116.8" stroke="#24B064" stroke-width="3.0" stroke-linecap="round" class="metro-line-reads" data-line-id="reads" data-route-id="samtools_index->htseq_count:reads" />
+<path d="M356.0,116.8 L416.0,116.8" stroke="#24B064" stroke-width="3.0" stroke-linecap="round" class="metro-line-reads" data-line-id="reads" data-route-id="htseq_count->merge_results:reads" />
+<path d="M416.0,116.8 L476.0,116.8" stroke="#24B064" stroke-width="3.0" stroke-linecap="round" class="metro-line-reads" data-line-id="reads" data-route-id="merge_results->counts_out:reads" />
+<g class="nf-metro-station-group" data-node-id="bam_in" data-node-cx="80.0" data-node-cy="116.8" data-node-r="5.0" data-node-groups="reads" data-node-region="counting" data-node-w="10.0" data-node-h="10.0" data-node-rx="5.0">
+<rect x="75.0" y="111.8" width="10.0" height="10.0" fill="#ffffff" stroke="#333333" stroke-width="1.5" class="nf-metro-station" data-station-id="bam_in" data-station-lines="reads" data-station-label="bam_in" data-section-id="counting" data-section-name="Read counting" />
+<g data-station-id="bam_in">
+<path d="M43.0,100.8 L61.0,100.8 L69.0,108.8 L69.0,130.8 Q69.0,132.8,67.0,132.8 L43.0,132.8 Q41.0,132.8,41.0,130.8 L41.0,102.8 Q41.0,100.8,43.0,100.8 Z" fill="#ffffff" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" />
+<path d="M61.0,100.8 L61.0,108.8 L69.0,108.8 Z" fill="#333333" opacity="0.15" stroke="none" />
+<path d="M61.0,100.8 L61.0,108.8 L69.0,108.8" fill="none" stroke="#333333" stroke-width="0.8999999999999999" />
+<text x="55.0" y="118.0" font-size="7.5" fill="#000000" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dy="0.3em">BAM</text>
+<text x="55.0" y="136.8" font-size="7.8" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" class="nf-metro-station-label">Samples</text>
+</g>
+</g>
+<g class="nf-metro-station-group" data-node-id="gtf_in" data-node-cx="80.0" data-node-cy="179.2" data-node-r="5.0" data-node-groups="annotation" data-node-region="counting" data-node-w="10.0" data-node-h="10.0" data-node-rx="5.0">
+<rect x="75.0" y="174.2" width="10.0" height="10.0" fill="#ffffff" stroke="#333333" stroke-width="1.5" class="nf-metro-station" data-station-id="gtf_in" data-station-lines="annotation" data-station-label="gtf_in" data-section-id="counting" data-section-name="Read counting" />
+<g data-station-id="gtf_in">
+<path d="M43.0,163.2 L61.0,163.2 L69.0,171.2 L69.0,193.2 Q69.0,195.2,67.0,195.2 L43.0,195.2 Q41.0,195.2,41.0,193.2 L41.0,165.2 Q41.0,163.2,43.0,163.2 Z" fill="#ffffff" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" />
+<path d="M61.0,163.2 L61.0,171.2 L69.0,171.2 Z" fill="#333333" opacity="0.15" stroke="none" />
+<path d="M61.0,163.2 L61.0,171.2 L69.0,171.2" fill="none" stroke="#333333" stroke-width="0.8999999999999999" />
+<text x="55.0" y="180.39999999999998" font-size="7.5" fill="#000000" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dy="0.3em">GTF</text>
+<text x="58.32" y="199.2" font-size="7.8" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" class="nf-metro-station-label">chr14 annotation</text>
+</g>
+</g>
+<g class="nf-metro-station-group" data-node-id="samtools_sort" data-node-cx="140.0" data-node-cy="116.8" data-node-r="5.0" data-node-groups="reads" data-node-region="counting" data-node-w="10.0" data-node-h="10.0" data-node-rx="5.0">
+<rect x="135.0" y="111.8" width="10.0" height="10.0" rx="5.0" ry="5.0" fill="#ffffff" stroke="#333333" stroke-width="1.5" class="nf-metro-station" data-station-id="samtools_sort" data-station-lines="reads" data-station-label="samtools sort" data-section-id="counting" data-section-name="Read counting" />
+</g>
+<g class="nf-metro-station-group" data-node-id="samtools_index" data-node-cx="200.0" data-node-cy="116.8" data-node-r="5.0" data-node-groups="reads" data-node-region="counting" data-node-w="10.0" data-node-h="10.0" data-node-rx="5.0">
+<rect x="195.0" y="111.8" width="10.0" height="10.0" rx="5.0" ry="5.0" fill="#ffffff" stroke="#333333" stroke-width="1.5" class="nf-metro-station" data-station-id="samtools_index" data-station-lines="reads" data-station-label="samtools index" data-section-id="counting" data-section-name="Read counting" />
+</g>
+<g class="nf-metro-station-group" data-node-id="htseq_count" data-node-cx="356.0" data-node-cy="118.8" data-node-r="5.0" data-node-groups="annotation,reads" data-node-region="counting" data-node-w="10.0" data-node-h="14.0" data-node-rx="5.0">
+<rect x="351.0" y="111.8" width="10.0" height="14.0" rx="5.0" ry="5.0" fill="#ffffff" stroke="#333333" stroke-width="1.5" class="nf-metro-station" data-station-id="htseq_count" data-station-lines="annotation,reads" data-station-label="HTSeq count" data-section-id="counting" data-section-name="Read counting" />
+</g>
+<g class="nf-metro-station-group" data-node-id="merge_results" data-node-cx="416.0" data-node-cy="116.8" data-node-r="5.0" data-node-groups="reads" data-node-region="counting" data-node-w="10.0" data-node-h="10.0" data-node-rx="5.0">
+<rect x="411.0" y="111.8" width="10.0" height="10.0" rx="5.0" ry="5.0" fill="#ffffff" stroke="#333333" stroke-width="1.5" class="nf-metro-station" data-station-id="merge_results" data-station-lines="reads" data-station-label="merge results" data-section-id="counting" data-section-name="Read counting" />
+</g>
+<g class="nf-metro-station-group" data-node-id="counts_out" data-node-cx="476.0" data-node-cy="116.8" data-node-r="5.0" data-node-groups="reads" data-node-region="counting" data-node-w="10.0" data-node-h="10.0" data-node-rx="5.0">
+<rect x="471.0" y="111.8" width="10.0" height="10.0" fill="#ffffff" stroke="#333333" stroke-width="1.5" class="nf-metro-station" data-station-id="counts_out" data-station-lines="reads" data-station-label="counts_out" data-section-id="counting" data-section-name="Read counting" />
+<g data-station-id="counts_out">
+<path d="M489.0,100.8 L507.0,100.8 L515.0,108.8 L515.0,130.8 Q515.0,132.8,513.0,132.8 L489.0,132.8 Q487.0,132.8,487.0,130.8 L487.0,102.8 Q487.0,100.8,489.0,100.8 Z" fill="#ffffff" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" />
+<path d="M507.0,100.8 L507.0,108.8 L515.0,108.8 Z" fill="#333333" opacity="0.15" stroke="none" />
+<path d="M507.0,100.8 L507.0,108.8 L515.0,108.8" fill="none" stroke="#333333" stroke-width="0.8999999999999999" />
+<text x="501.0" y="118.0" font-size="7.5" fill="#000000" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dy="0.3em">TSV</text>
+<text x="501.0" y="136.8" font-size="7.8" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" class="nf-metro-station-label">Merged counts</text>
+</g>
+</g>
+<text x="140.0" y="102.8" font-size="13.0" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="3.0" stroke-linejoin="round" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" aria-hidden="true" class="nf-metro-label-halo" text-anchor="middle" dominant-baseline="auto">samtools sort</text>
+<text x="140.0" y="102.8" font-size="13.0" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="auto" data-station-id="samtools_sort" class="nf-metro-station-label">samtools sort</text>
+<text x="200.0" y="127.8" font-size="13.0" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="3.0" stroke-linejoin="round" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" aria-hidden="true" class="nf-metro-label-halo" text-anchor="middle" dominant-baseline="hanging">samtools index</text>
+<text x="200.0" y="127.8" font-size="13.0" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" data-station-id="samtools_index" class="nf-metro-station-label">samtools index</text>
+<text x="356.0" y="102.8" font-size="13.0" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="3.0" stroke-linejoin="round" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" aria-hidden="true" class="nf-metro-label-halo" text-anchor="middle" dominant-baseline="auto">HTSeq count</text>
+<text x="356.0" y="102.8" font-size="13.0" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="auto" data-station-id="htseq_count" class="nf-metro-station-label">HTSeq count</text>
+<text x="416.0" y="127.8" font-size="13.0" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="3.0" stroke-linejoin="round" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" aria-hidden="true" class="nf-metro-label-halo" text-anchor="middle" dominant-baseline="hanging">merge results</text>
+<text x="416.0" y="127.8" font-size="13.0" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" data-station-id="merge_results" class="nf-metro-station-label">merge results</text>
+<rect x="22.0" y="255.2" width="183.20000000000002" height="72.0" rx="6" ry="6" fill="rgba(0, 0, 0, 0.3)" class="nf-metro-legend-bg" />
+<path d="M34.0,279.2 L58.0,279.2" stroke="#24B064" stroke-width="3.0" stroke-linecap="round" />
+<text x="70.0" y="279.2" font-size="14.0" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" dy="0.3em" class="nf-metro-legend-text">Per-sample reads</text>
+<path d="M34.0,303.2 L58.0,303.2" stroke="#0579BF" stroke-width="3.0" stroke-linecap="round" class="nf-metro-line-paint-annotation-stroke" />
+<text x="70.0" y="303.2" font-size="14.0" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" dy="0.3em" class="nf-metro-legend-text">Gene annotation</text>
+<text x="564.0" y="343.0" font-size="8" fill="rgba(150, 150, 150, 0.6)" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" text-anchor="end">created with nf-metro v3.3.0</text>
+</svg>

@@ -12,7 +12,7 @@ which is enabled in `nextflow.config` and sends every event of the run to
 panoptes' `/nextflow/weblog` endpoint. (Nextflow 26.x removed the old
 `-with-weblog` command-line flag.)
 
-![Workflow DAG](dag.png)
+![Metro map of the workflow](docs/images/metro_map.svg)
 
 ## What it does
 
@@ -57,31 +57,34 @@ Nextflow downloads the `nf-weblog` plugin automatically on the first run.
 # Run workflow
 
 Start a panoptes server (see the [panoptes README](https://github.com/panoptes-organization/panoptes#run-the-server))
-so it is listening on `http://127.0.0.1:5000`, then:
-
-Create the DAG (needs Graphviz's `dot`):
-
-```bash
-bash create_dag.sh
-```
-
-Run the workflow:
+so it is listening on `http://127.0.0.1:5000`. (On macOS, port 5000 is often
+taken by the AirPlay Receiver; start panoptes on another port and change the
+address below to match.) Then run the workflow:
 
 ```bash
 bash run_local.sh
 ```
 
-To point at a panoptes server on a different host or port, set
-`PANOPTES_URL` (the full address of the endpoint):
+The run reports to the panoptes server set in `nextflow.config`:
 
-```bash
-PANOPTES_URL=http://my-server:5010/nextflow/weblog bash run_local.sh
+```groovy
+plugins {
+    id 'nf-weblog'
+}
+
+weblog {
+    enabled = true
+    url = 'http://127.0.0.1:5000/nextflow/weblog'
+    includeCached = true
+}
 ```
 
-or pass `--panoptes_url` to `nextflow run` directly. To run without
-reporting to panoptes, pass `--panoptes false`.
+If your panoptes server runs on a different host or port, change `url` (keep
+the `/nextflow/weblog` path). This is the same block you add to your own
+pipelines' `nextflow.config` to monitor them with panoptes. To run without
+reporting to panoptes, use `-profile ci`.
 
-Any other arguments to `run_local.sh` are passed on to Nextflow, for example
+Arguments to `run_local.sh` are passed on to Nextflow, for example
 `bash run_local.sh -resume` to resume the previous run. A resumed run keeps
 its entry in panoptes, with cached tasks counted as done.
 
@@ -102,7 +105,19 @@ To check the workflow's structure without running any tools, use a stub run;
 it only creates empty output files:
 
 ```bash
-nextflow run main.nf -stub-run -profile stub --panoptes false
+nextflow run main.nf -stub-run -profile stub
+```
+
+# Metro map
+
+The diagram at the top is a metro map rendered with
+[nf-metro](https://pypi.org/project/nf-metro/) from
+`docs/images/metro_map.mmd`. After changing the pipeline, update that file
+and re-render the map:
+
+```bash
+pip install nf-metro
+bash create_metro_map.sh
 ```
 
 See the [panoptes README](https://github.com/panoptes-organization/panoptes#nextflow-support)
