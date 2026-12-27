@@ -1,0 +1,13 @@
+# Everything needed to run this example workflow and redraw its metro map:
+#   conda env create -f environment.yml
+#   conda activate panoptes-nextflow-example
+# The processes' own tools (samtools, HTSeq, ...) are in envs/ and are
+# installed by Nextflow on the first run.
+name: panoptes-nextflow-example
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - nextflow=26.10.8
+  - openjdk=21
+  - nf-metro=3.3.0

@@ -49,22 +49,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '21'
-
-      - name: Set up conda
+      - name: Create the conda environment from environment.yml
         uses: conda-incubator/setup-miniconda@v3
         with:
           miniforge-version: latest
-          channels: conda-forge,bioconda
+          environment-file: environment.yml
+          activate-environment: panoptes-nextflow-example
 
-      - name: Install Nextflow
+      - name: Show tool versions
         run: |
-          curl -fsSL https://get.nextflow.io | bash
-          sudo mv nextflow /usr/local/bin/
+          nextflow -version
+          nf-metro --version
 
       - name: Run the workflow with conda
         run: nextflow run main.nf -profile ci

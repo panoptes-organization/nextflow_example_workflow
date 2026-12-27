@@ -38,21 +38,20 @@ conda environment defined in `envs/` (`samtools.yaml`, `htseq.yaml`,
 installing miniconda first. Instructions:
 https://docs.conda.io/en/latest/miniconda.html
 
-Install Nextflow (it needs Java 17 or later). With conda:
-
-```bash
-conda create -n panoptes-nextflow-example -c conda-forge -c bioconda 'nextflow>=26' 'openjdk>=17'
-conda activate panoptes-nextflow-example
-```
-
-Or follow the [Nextflow installation guide](https://www.nextflow.io/docs/latest/install.html).
-
-Then clone this example workflow:
+Clone this example workflow and create its conda environment from
+`environment.yml`, which has everything needed to run it (Nextflow, Java) and
+to redraw its metro map (nf-metro):
 
 ```bash
 git clone https://github.com/panoptes-organization/nextflow_example_workflow.git
 cd nextflow_example_workflow
+conda env create -f environment.yml
+conda activate panoptes-nextflow-example
 ```
+
+To use a Nextflow you already have instead, see the
+[Nextflow installation guide](https://www.nextflow.io/docs/latest/install.html)
+(Nextflow 26.x, Java 17 or later).
 
 Nextflow downloads the `nf-weblog` plugin automatically on the first run.
 
@@ -118,9 +117,10 @@ The diagram at the top is a metro map rendered with
 and re-render the map:
 
 ```bash
-pip install nf-metro
 bash create_metro_map.sh
 ```
+
+(nf-metro is in `environment.yml`; otherwise `pip install nf-metro`.)
 
 See the [panoptes README](https://github.com/panoptes-organization/panoptes#nextflow-support)
 for how panoptes shows Nextflow runs.
