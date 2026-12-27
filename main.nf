@@ -11,7 +11,7 @@
 
 process SAMTOOLS_SORT {
     tag "${sample}"
-    conda 'bioconda::samtools=1.25'
+    conda "${moduleDir}/envs/samtools.yaml"
 
     input:
     tuple val(sample), path(bam)
@@ -32,7 +32,7 @@ process SAMTOOLS_SORT {
 
 process SAMTOOLS_INDEX {
     tag "${sample}"
-    conda 'bioconda::samtools=1.25'
+    conda "${moduleDir}/envs/samtools.yaml"
 
     input:
     tuple val(sample), path(bam)
@@ -53,7 +53,7 @@ process SAMTOOLS_INDEX {
 
 process HTSEQ_COUNT {
     tag "${sample}"
-    conda 'bioconda::htseq=2.1.2'
+    conda "${moduleDir}/envs/htseq.yaml"
     publishDir params.outdir, mode: 'copy'
     // Fail the first attempt of one sample when --simulate_retry is set,
     // to exercise panoptes' handling of a retried task.
@@ -89,7 +89,7 @@ process HTSEQ_COUNT {
 }
 
 process MERGE_RESULTS {
-    conda 'conda-forge::coreutils conda-forge::grep'
+    conda "${moduleDir}/envs/coreutils.yaml"
     publishDir params.outdir, mode: 'copy'
 
     input:

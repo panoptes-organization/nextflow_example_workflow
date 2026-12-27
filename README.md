@@ -32,7 +32,9 @@ the merged matrix `counts.htseq.merged.tsv` are written to `results/`.
 
 # Installation
 
-The processes get their tools (samtools, HTSeq) from conda, so we recommend
+As in the Snakemake example workflow, each process gets its tools from a
+conda environment defined in `envs/` (`samtools.yaml`, `htseq.yaml`,
+`coreutils.yaml`); Nextflow creates them on the first run. We recommend
 installing miniconda first. Instructions:
 https://docs.conda.io/en/latest/miniconda.html
 
